@@ -121,7 +121,7 @@ ol{margin:4px 0 0;padding-left:20px;font-size:14px;color:var(--s-ink2)}
   "use strict";
   const A = window.QBNative, W = window.qbNative;
   if (!A && !W) return web();
-  const BUILD = 13, VERSION = "1.4.3", PUB = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9HfjOsvMg0bZ2OPuH9ducA4FsXCmIChRhQ/6+U5HAXrovHnDJ9PpUplQ1JV0DoMGK1+37cbFOUKR4ZPKhuk6LA==";
+  const BUILD = 14, VERSION = "1.4.4", PUB = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9HfjOsvMg0bZ2OPuH9ducA4FsXCmIChRhQ/6+U5HAXrovHnDJ9PpUplQ1JV0DoMGK1+37cbFOUKR4ZPKhuk6LA==";
   const SRC = ["https://raw.githubusercontent.com/xujie19990925-max/qbank-app/main/update/", "https://cdn.jsdelivr.net/gh/xujie19990925-max/qbank-app@main/update/"];
   const HEAD = "https://api.github.com/repos/xujie19990925-max/qbank-app/commits/main";
   const info = A ? JSON.parse(A.info()) : W.info;
@@ -196,7 +196,8 @@ ol{margin:4px 0 0;padding-left:20px;font-size:14px;color:var(--s-ink2)}
   if (info.shell >= 2) window.__qbNative = {
     platform: info.platform, shell: info.shell,
     login: async o => { if (W) { try { await W.davLogin(o || null) } catch (e) { throw new Error(String(e.message).replace(/^Error invoking[^:]*: (Error: )?/, "")) } return true }
-      if (!(o ? A.davLogin(o.base, o.user, o.pass) : A.davLogin("", "", ""))) throw new Error("没能保存账号"); return true },
+      /* 外壳 4 及以前会在结尾再补一个斜杠，所以传进去之前先去掉 */
+      if (!(o ? A.davLogin(o.base.replace(/\/+$/, ""), o.user, o.pass) : A.davLogin("", "", ""))) throw new Error("没能保存账号"); return true },
     who: async () => W ? W.davWho() : JSON.parse(A.davWho() || "null"),
     req: async (method, path, headers, u8) => {
       if (W) return W.dav(method, path, headers || {}, u8 || null);
@@ -241,7 +242,7 @@ ol{margin:4px 0 0;padding-left:20px;font-size:14px;color:var(--s-ink2)}
       return { status: "saved", saved: true }
     }
     window.claude = { use: async n => n === "downloads" ? { save } : null };
-    const st = { platform: "web", version: "1.4.3", state: "web", subs: new Set, ios, installed: navigator.standalone === true || matchMedia("(display-mode: standalone)").matches };
+    const st = { platform: "web", version: "1.4.4", state: "web", subs: new Set, ios, installed: navigator.standalone === true || matchMedia("(display-mode: standalone)").matches };
     window.__qbShell = { st, check: () => location.reload(), restart: () => location.reload(), open: u => { location.href = u }, fromFile() {} };
     if (navigator.serviceWorker) navigator.serviceWorker.register("sw.js").catch(() => {});
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -404,7 +405,8 @@ const cloud=(()=>{
   })().finally(()=>run=null))};
   const todo=one("todo","/待办/todo","tasks"),money=one("money","/记账/money","en"),filePut=(n,b,t)=>put(ROOT+"/票据/"+n,b,t),fileGet=n=>get(ROOT+"/票据/"+n);
 
-  async function boot(){if(!N)return;const w=await N.who().catch(()=>null);if(w){st.on=true;st.user=w.user;st.base=w.base}tell()}
+  async function boot(){if(!N)return;const w=await N.who().catch(()=>null);if(w&&/[^:/]\/\/+$/.test(w.base))await N.login(null).catch(()=>{});   /* 旧版存错的地址（多一个斜杠）用不了，重新连接就好 */
+    else if(w){st.on=true;st.user=w.user;st.base=w.base}tell()}
   /* 有的账号看不到最外层（回 404），但自己的文件夹能用：最外层不行就直接看“书桌”，没有就建一个 */
   const said=r=>{try{const m=/<(?:\w+:)?message[^>]*>([^<]{1,120})/.exec(new TextDecoder().decode(new Uint8Array(r.body||0)));return m?"："+m[1].trim():""}catch{return""}};
   async function reach(){

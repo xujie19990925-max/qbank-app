@@ -1,12 +1,12 @@
 {
- "version": "1.4.3",
- "build": 13,
+ "version": "1.4.4",
+ "build": 14,
  "minShell": 1,
  "shell": {
   "android": 4,
   "windows": 1
  },
- "sha256": "bf0e63ea8de466905e8ab70889e25a35ecb23f37ed3be0c28f212205275431ee",
- "sig": "CP+1eRLxSPxZOO3gjfjE6huUU0NTYKzbLLI4xskFIP7NLIKk1higP8Ap3isDtRRvCVWVqOhch+ecvJaDbLDWeg==",
- "notes": "小米连坚果云换了收发方式，出错会写清断在哪一步；连上后计划最先同步，全部同步完才显示已同步"
+ "sha256": "fed28aeb14c5ee776c7f9a24a3c2acb51c4c8f72378f47794dc06ba659099299",
+ "sig": "4pr66oG5ZrhJBRpPQ1vA5uvQbSqqDaAenaB5twcxBVvfosbmEvIXhBZjBqOZTnwydiNl3BD486uCIdYAmzL4KQ==",
+ "notes": "修好小米连不上坚果云：地址多了一个斜杠"
 }
