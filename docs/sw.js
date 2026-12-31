@@ -6,6 +6,7 @@ self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
   e.respondWith((async () => {
+    if (u.pathname.endsWith("/snd.bin")) return fetch(r);
     const c = await caches.open(C);
     if (r.mode === "navigate") {
       const net = fetch("./", { cache: "no-cache" }).then(async x => { if (!x.ok) throw new Error(x.status); await c.put("./", x.clone()); return x });

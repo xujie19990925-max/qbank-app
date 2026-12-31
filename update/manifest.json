@@ -1,12 +1,12 @@
 {
- "version": "1.2.0",
- "build": 5,
+ "version": "1.2.1",
+ "build": 6,
  "minShell": 1,
  "shell": {
   "android": 1,
   "windows": 1
  },
- "sha256": "d8e449e462b2d0e49810f7ded6cc1832fb26fe838ebd17e5f8019cd389847ae4",
- "sig": "3l4TIRSSFV9yW8eyITd2MWYzT7iooss4Qfa5WaUor6cbmG6LJ82btQcI3G3WdBuDQqgt9yKXEI0jcqQ/jwTCdg==",
- "notes": "新增 Money：记账，和 Plan 联动"
+ "sha256": "65b65c78b514336647276cafdff238e44383123aed33ac8124623c7b3f936127",
+ "sig": "d1NWLAwmSb8p+h6U9zfMMl78EoxBnaVxs58cYVcJwfPSgr4oHTypRusFPmGZFr1QHgzHuMl1vnE+f5OkMX7ghA==",
+ "notes": "适配 iPhone：顶栏不再发糊，底部不再空一截"
 }
