@@ -1,12 +1,12 @@
 {
- "version": "1.4.0",
- "build": 10,
+ "version": "1.4.1",
+ "build": 11,
  "minShell": 1,
  "shell": {
   "android": 1,
   "windows": 1
  },
- "sha256": "2f983c4842f546f054923d393fafeeeb0abc9bfa28f1df06238d45955673acf4",
- "sig": "Q7z+T4gYF5ZuxEjW62aNGI+g1C20LOnzhTOqT97SYixJWa3k4DkY3lv5NeP5bPX/jnDwVPKM0iq18o1AKgrtXQ==",
- "notes": "全 App 统一排版；新建任务日期、优先级、分类必填；任务可以放附件；PDF 自己挑哪本同步；一个文件备份全部；检查更新更快"
+ "sha256": "3ff245893a13c8d8a657c21664dbd4904b1129b09b1245475880dc1d0bf9a2c1",
+ "sig": "MNtfZow/fmriuEmOt5hebTVfP83fQRoblD4MAeYaBtNf1OkFBoHA/yMGHFuz2TS1GEI9VHoD9DfMM+Au13lQLw==",
+ "notes": "云盘网络断一下会自动重试，连不上时写明原因"
 }
