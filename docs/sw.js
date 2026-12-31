@@ -1,5 +1,5 @@
 // 页面：先联网拿最新版，3 秒拿不到就用上次存下的；其他文件：存过就直接用。
-const C = "qbank-v1", CORE = ["./", "app.webmanifest", "icon-180.png", "icon-192.png", "lib/v3/pdf.min.js", "lib/v3/pdf.worker.min.js", "lib/v3/pdf-lib.min.js", "lib/pdf.min.js", "lib/pdf.worker.min.js", "lib/cmaps.json"];
+const C = "qbank-v2", CORE = ["./", "app.webmanifest", "icon-180.png", "icon-192.png", "lib/v3/pdf.min.js", "lib/v3/pdf.worker.min.js", "lib/v3/pdf-lib.min.js", "lib/pdf.min.js", "lib/pdf.worker.min.js", "lib/cmaps.json"];
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("qbank-") && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

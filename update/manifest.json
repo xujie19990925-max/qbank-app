@@ -1,12 +1,12 @@
 {
- "version": "1.1.0",
- "build": 2,
+ "version": "1.1.2",
+ "build": 4,
  "minShell": 1,
  "shell": {
   "android": 1,
   "windows": 1
  },
- "sha256": "0dd2d3a952f52b0240a2db8d3b51ab08bd6e495a0591737eecf8ef0e391dff99",
- "sig": "xOuHrYvUhYL/QwjncyU8scwFNPOR4dfTT6AwTh4JXuiloGm+rURr2iJjt4v+aED06WV9hxVqSSACLBLraUDJNA==",
- "notes": "云盘同步、备考计划、习惯打卡、新首页"
+ "sha256": "8f093e7959046549bead01f1452bd7ef0e614e1d94d345545b326d4ba468d64e",
+ "sig": "vGEG8y0o/e8yYrYqGBKbW1sNGm52Q4IHo8JfSr3nw3vPmUlfxuI/g7D6Ex1tOlStS6QiHEfgwNDpU3kzeDg9tg==",
+ "notes": "日历上下滚动看别的月份；阶段直接列在任务下面；笔记本可以拖动合并"
 }
