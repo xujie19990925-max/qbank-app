@@ -121,7 +121,7 @@ ol{margin:4px 0 0;padding-left:20px;font-size:14px;color:var(--s-ink2)}
   "use strict";
   const A = window.QBNative, W = window.qbNative;
   if (!A && !W) return web();
-  const BUILD = 12, VERSION = "1.4.2", PUB = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9HfjOsvMg0bZ2OPuH9ducA4FsXCmIChRhQ/6+U5HAXrovHnDJ9PpUplQ1JV0DoMGK1+37cbFOUKR4ZPKhuk6LA==";
+  const BUILD = 13, VERSION = "1.4.3", PUB = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9HfjOsvMg0bZ2OPuH9ducA4FsXCmIChRhQ/6+U5HAXrovHnDJ9PpUplQ1JV0DoMGK1+37cbFOUKR4ZPKhuk6LA==";
   const SRC = ["https://raw.githubusercontent.com/xujie19990925-max/qbank-app/main/update/", "https://cdn.jsdelivr.net/gh/xujie19990925-max/qbank-app@main/update/"];
   const HEAD = "https://api.github.com/repos/xujie19990925-max/qbank-app/commits/main";
   const info = A ? JSON.parse(A.info()) : W.info;
@@ -194,7 +194,7 @@ ol{margin:4px 0 0;padding-left:20px;font-size:14px;color:var(--s-ink2)}
   const jobs = {}; let seq = 0;
   window.__qbDav = (id, res) => { const j = jobs[id]; delete jobs[id]; j && j(res) };
   if (info.shell >= 2) window.__qbNative = {
-    platform: info.platform,
+    platform: info.platform, shell: info.shell,
     login: async o => { if (W) { try { await W.davLogin(o || null) } catch (e) { throw new Error(String(e.message).replace(/^Error invoking[^:]*: (Error: )?/, "")) } return true }
       if (!(o ? A.davLogin(o.base, o.user, o.pass) : A.davLogin("", "", ""))) throw new Error("没能保存账号"); return true },
     who: async () => W ? W.davWho() : JSON.parse(A.davWho() || "null"),
@@ -241,7 +241,7 @@ ol{margin:4px 0 0;padding-left:20px;font-size:14px;color:var(--s-ink2)}
       return { status: "saved", saved: true }
     }
     window.claude = { use: async n => n === "downloads" ? { save } : null };
-    const st = { platform: "web", version: "1.4.2", state: "web", subs: new Set, ios, installed: navigator.standalone === true || matchMedia("(display-mode: standalone)").matches };
+    const st = { platform: "web", version: "1.4.3", state: "web", subs: new Set, ios, installed: navigator.standalone === true || matchMedia("(display-mode: standalone)").matches };
     window.__qbShell = { st, check: () => location.reload(), restart: () => location.reload(), open: u => { location.href = u }, fromFile() {} };
     if (navigator.serviceWorker) navigator.serviceWorker.register("sw.js").catch(() => {});
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -304,7 +304,7 @@ const cloud=(()=>{
   const why=async()=>{
     if(navigator.onLine===false)return"这台设备没有联网";
     const c=new AbortController,t=setTimeout(()=>c.abort(),8000);
-    try{await fetch(BASE,{mode:"no-cors",credentials:"omit",cache:"no-store",signal:c.signal});return"坚果云能连上，但同步的请求没有过去，可能被安全软件或代理拦住了"}
+    try{await fetch(BASE,{mode:"no-cors",credentials:"omit",cache:"no-store",signal:c.signal});return"坚果云的网页能打开，但 Plan 的请求断在半路"}
     catch{return"这台设备现在连不上坚果云的服务器"}finally{clearTimeout(t)}};
   const once=async(method,path,body,headers)=>{
     if(Date.now()<dead.t)throw E("unavailable",dead.m);   /* 刚确认连不上：排着队的不再一个个等 */
@@ -315,11 +315,14 @@ const cloud=(()=>{
     if(now<rest||hits.length>=550)throw E("resource_exhausted","操作太频繁，坚果云要歇一会儿");
     hits.push(now);
     let r;try{r=await N.req(method,enc(path),headers||{},body)}catch(e){throw e.code?e:Object.assign(E("unavailable","连不上云盘"),{net:"network"})}
+    step(method,path,r.status||(r.error+(r.detail?" "+r.detail:"")));
     if(!r.status)throw r.error==="login"?E("not_granted","还没有连接云盘"):Object.assign(E("unavailable","连不上云盘"),{net:r.error||"network"});
     if(r.status===401)throw E("auth","坚果云说账号或密码不对。这里要填“应用密码”，不是登录密码");
     if(r.status===429||r.status===503){rest=Date.now()+10*6e4;throw E("resource_exhausted","坚果云说请求太多了，10 分钟后再试")}
     if(r.status===507||r.status===413)throw E("quota_exceeded","云盘空间或本月流量用完了");
     return r};
+  /* 出错时带上走到了哪一步、什么错误，截一张图就能看明白 */
+  let trail=null;const step=(m,p,t)=>trail&&trail.push((p?{PROPFIND:"找",MKCOL:"建",GET:"取",PUT:"存",DELETE:"删"}[m]+"“"+p.replace(/\/$/,"")+"”":"看最外层")+" "+t);
   /* 一个一个来，不让三个页面同时挤 */
   const req=(...a)=>{const p=q.then(()=>once(...a));q=p.catch(()=>{});return p};
   const made=new Set;
@@ -414,9 +417,9 @@ const cloud=(()=>{
     throw E("failed",r.status===403?"坚果云没有放行，请确认用的是“应用密码”（403"+said(r)+"）":"密码通过了，但没能在坚果云里建文件夹。请在坚果云里新建一个叫“"+ROOT+"”的文件夹，再点连接（"+r.status+said(r)+"）")}
   async function login(user,pass,base){
     const old=await N.who();await N.login({base:base||BASE,user,pass});hits=[];rest=0;dead.t=0;
-    try{await reach()}
-    catch(e){await N.login(null);st.on=false;tell();throw e}
-    made.clear();st.on=true;st.user=user;st.base=base||BASE;st.err="";
+    trail=[];try{await reach()}
+    catch(e){if(e.code!=="auth"&&trail.length)e.message+="。经过："+[...new Set(trail)].join("；")+"（外壳 "+(N.shell||"?")+"）";trail=null;await N.login(null);st.on=false;tell();throw e}
+    trail=null;made.clear();st.on=true;st.user=user;st.base=base||BASE;st.err="";
     let was;try{was=localStorage.getItem("suite.cloud");localStorage.setItem("suite.cloud",user)}catch{}
     const fresh=was!==user;if(fresh){await kvSet("todo-base",undefined);await kvSet("money-base",undefined)}tell();return fresh}
   async function logout(){await N.login(null);st.on=false;st.user="";tell()}
@@ -547,20 +550,22 @@ const cloud=(()=>{
       if(e.code==="unavailable"&&(again[k]=(again[k]||0)+1)<=3){clearTimeout(rt[k]);rt[k]=setTimeout(()=>syncOne(k),[2e4,6e4,12e4][again[k]-1]);sync[k].err+="，稍后会自己再试"}}
     cl()}
   const later=(ms,k="todo")=>{if(!cloud.st.on)return;clearTimeout(lt[k]);lt[k]=setTimeout(()=>syncOne(k),ms)};
-  const syncAll=async()=>{for(const k of KEYS){await until(k).catch(()=>{});await syncOne(k)}};
+  let turn=null;const syncAll=()=>turn||(turn=(async()=>{for(const k of KEYS){if(sync[k])sync[k].wait=true;else sync[k]={wait:true}}cl();for(const k of KEYS){await until(k).catch(()=>{});if(!cloud.st.on)break;await syncOne(k);if(sync[k])sync[k].wait=false}})().finally(()=>{for(const k of KEYS)if(sync[k])sync[k].wait=false;turn=null;cl()}));
   setInterval(()=>{if(!document.hidden&&navigator.onLine)for(const k of["todo","note","money"])syncOne(k)},5*6e4);
   let seen=Date.now();document.addEventListener("visibilitychange",()=>{if(document.hidden){syncOne("todo");syncOne("money");seen=Date.now()}else if(Date.now()-seen>6e4)for(const k of["todo","note","money"])syncOne(k)});
   addEventListener("online",()=>{syncOne("todo");syncOne("note");syncOne("money")});
   function cl(){
     const s=cloud.st;$("cl-no").hidden=s.can;$("cl-in").hidden=!s.can||s.on;$("cl-on").hidden=!s.on;if(!s.on)return;
-    $("cl-user").textContent=s.user;const b=KEYS.filter(k=>sync[k]&&sync[k].busy),e=KEYS.filter(k=>sync[k]&&sync[k].err);
+    $("cl-user").textContent=s.user;const b=KEYS.filter(k=>sync[k]&&(sync[k].busy||sync[k].wait)),e=KEYS.filter(k=>sync[k]&&sync[k].err);
     $("cl-msg").textContent=b.length?"正在同步"+b.map(k=>NAME[k]).join("、")+"…":e.length?NAME[e[0]]+"："+sync[e[0]].err:s.at?"已同步 · "+new Date(s.at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}):"改动会自动同步";
     $("cl-now").disabled=!!b.length}
   cloud.subs.add(cl);
   $("cl-in").onsubmit=async e=>{e.preventDefault();const u=$("cl-u").value.trim(),p=$("cl-p").value.trim(),b=$("cl-go");if(!u||!p)return $("cl-err").textContent="账号和应用密码都要填";
     b.disabled=true;$("cl-err").textContent="正在连接…";
     try{const fresh=await cloud.login(u,p);$("cl-p").value="";$("cl-err").textContent="";toast("连上坚果云了，正在同步");
-      for(const k of KEYS){const w=await until(k);w.__cloudOn&&await w.__cloudOn(fresh)}syncAll()}
+      KEYS.forEach(k=>sync[k]={wait:true});cl();
+      try{await until("todo");await syncOne("todo");   /* 计划先到，不等题库和 PDF */
+        for(const k of KEYS){const w=await until(k);w.__cloudOn&&await w.__cloudOn(fresh)}}finally{KEYS.forEach(k=>sync[k]&&(sync[k].wait=false))}syncAll()}
     catch(x){$("cl-err").textContent=x.message}
     b.disabled=false};
   $("cl-now").onclick=()=>{cloud.wake();syncAll()};
@@ -573,7 +578,7 @@ const cloud=(()=>{
   const take=async()=>{const l=await N.takeOpened().catch(()=>[]);if(!l.length)return;show("note");const w=await until("note");for(const f of l)await w.__open(f.name,f.bytes)};
   if(N){N.onOpened(take);setTimeout(take,300)}
 
-  const REL="https://github.com/xujie19990925-max/qbank-app/releases/latest";
+  const REL=Q&&Q.st.platform==="android"?"https://xujie19990925-max.github.io/qbank-app/Plan-1.4.3.apk":"https://github.com/xujie19990925-max/qbank-app/releases/latest";
   /* 换新版前先让 PDF 把刚写的存完 */
   const swap=async()=>{try{ready.note&&await Promise.race([fr.note.contentWindow.__flush(),new Promise(r=>setTimeout(r,4000))])}catch{}Q.restart()};
   function ver(){

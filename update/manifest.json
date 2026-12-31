@@ -1,12 +1,12 @@
 {
- "version": "1.4.2",
- "build": 12,
+ "version": "1.4.3",
+ "build": 13,
  "minShell": 1,
  "shell": {
-  "android": 1,
+  "android": 4,
   "windows": 1
  },
- "sha256": "09b5cc1506409429e1e21de06a105b0cfddd4f1603a4d650f9cd8ec483d19ed1",
- "sig": "Hs8ErOoo6Jb+Mp1ezKCZzEPk9xQfGXOwGwJXyUFREIoEs9QLUwei7paX+hkaiCSk2yzUvowgPcaIimE4zI8kJg==",
- "notes": "小米连坚果云改好；日历显示以后每次重复；自查修了一批问题"
+ "sha256": "bf0e63ea8de466905e8ab70889e25a35ecb23f37ed3be0c28f212205275431ee",
+ "sig": "CP+1eRLxSPxZOO3gjfjE6huUU0NTYKzbLLI4xskFIP7NLIKk1higP8Ap3isDtRRvCVWVqOhch+ecvJaDbLDWeg==",
+ "notes": "小米连坚果云换了收发方式，出错会写清断在哪一步；连上后计划最先同步，全部同步完才显示已同步"
 }
