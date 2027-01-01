@@ -1,12 +1,12 @@
 {
- "version": "1.6.0",
- "build": 16,
+ "version": "1.6.1",
+ "build": 17,
  "minShell": 1,
  "shell": {
   "android": 4,
   "windows": 1
  },
- "sha256": "362bfbce77c54dfba79eff9ad05ec6662187e358d71fa50ed09f3e05749a5a4f",
- "sig": "JIOKOxLxtv6AH8NmIMo0q4lx2Hj/dMAUnCibmE65ShfkvUwFXc0R2XMbpkbNI9KuGyZmlfOILR4vErohfmx2hg==",
- "notes": "新的一页 Learn：练英语拼写和听力。有限时拼写、听写单词、听写句子和错词复习，自带日常 500 词、财务 300 词、雅思 500 词，也能导入自己的词表。第一次打开会下载约 15 MB 的发音，之后不用联网。"
+ "sha256": "b345d1fa2e30a79794f24db8c26a03edfb11aaf949bc17ab2bafc96a27a8a25c",
+ "sig": "vebFTLS+FfmdFX6mxsVII8qcPvfA6bQ4nuSVAs7VX55lLPUQ1v9PsSg2E5UGf4bJTDAQgCX2JEF9uS+RQCcTWQ==",
+ "notes": "Learn 的发音下得更快：几块一起下，正要用的先下，断了会自己接着下。练习时看得到下载进度，还没有声音的词不会倒计时。"
 }
