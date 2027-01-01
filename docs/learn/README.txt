@@ -1,8 +1,11 @@
 Plan · Learn 的声音包 / Audio for the Learn tab
 
-*.bin: MP3 clips of 1300 English words and phrases, and example sentences, joined end to end.
+v1-*.bin: MP3 clips of 1300 English words and phrases, and example sentences, joined end to end.
 Generated with Kokoro-82M v1.0 (voice af_heart), Apache License 2.0
   https://huggingface.co/hexgrad/Kokoro-82M
+z1-*.bin: MP3 clips of the Chinese meanings of the same 1300 words, joined end to end.
+Generated with Kokoro-82M v1.1-zh, Apache License 2.0
+  https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
 The words, Chinese meanings and example sentences were written for this app.
 
 Phonetic symbols shown in the app are derived from the CMU Pronouncing Dictionary:
