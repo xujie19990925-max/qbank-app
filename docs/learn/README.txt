@@ -1,0 +1,24 @@
+Plan · Learn 的声音包 / Audio for the Learn tab
+
+*.bin: MP3 clips of 1300 English words and phrases, and example sentences, joined end to end.
+Generated with Kokoro-82M v1.0 (voice af_heart), Apache License 2.0
+  https://huggingface.co/hexgrad/Kokoro-82M
+The words, Chinese meanings and example sentences were written for this app.
+
+Phonetic symbols shown in the app are derived from the CMU Pronouncing Dictionary:
+
+ISC License
+
+Copyright (c) 2015 Zeke Sikelianos <zeke@sikelianos.com>
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.

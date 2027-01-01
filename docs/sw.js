@@ -4,7 +4,7 @@ self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.add
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("qbank-") && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== "GET" || u.origin !== location.origin) return;
+  if (r.method !== "GET" || u.origin !== location.origin || u.pathname.includes("/learn/")) return;   // 声音包由 Learn 自己存
   e.respondWith((async () => {
     if (u.pathname.endsWith("/snd.bin")) return fetch(r);
     const c = await caches.open(C);
