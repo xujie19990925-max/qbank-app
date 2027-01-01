@@ -1,12 +1,12 @@
 {
- "version": "1.7.0",
- "build": 18,
+ "version": "1.8.0",
+ "build": 19,
  "minShell": 1,
  "shell": {
   "android": 4,
   "windows": 1
  },
- "sha256": "d3499f3aae8613da526d06ea2c9ab5fdb505434994abfadffb618c9877fb7740",
- "sig": "Zf4qDY4JgwPDGmEvjFq5Dq3ZoxQpRDZTAMr2A6V/9uH8tu7qtiWzydFp9817Wp6L8Z+utjyI0YjnduW8NILTYA==",
- "notes": "Learn 加上背单词：认识、模糊、忘记，每个词自己排复习；可以写助记；随身听连着念单词、例句和中文"
+ "sha256": "dbba67de828e9f6c55397c0b485ec618e632c46e140f70d5201bd6f139b67970",
+ "sig": "2+l1ZUpFlsDhacSr/5unTsnNljRah5k8KtPp2Bx4TUvcFCZwfJrKYh7+b8D8QfNcsH5KbAWNXkdLN2UaWhMdnw==",
+ "notes": "Learn 加上看电影：一句一停，点词有意思，能存进生词，看完听写；也能放自己的视频"
 }
