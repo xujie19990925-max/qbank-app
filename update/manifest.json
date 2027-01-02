@@ -1,12 +1,12 @@
 {
- "version": "1.8.1",
- "build": 20,
+ "version": "1.8.2",
+ "build": 21,
  "minShell": 1,
  "shell": {
   "android": 4,
   "windows": 1
  },
- "sha256": "b0c69dd8943231b08cc9e1c7678a3e62711a2d6af64aede8541328dc90609ea6",
- "sig": "PJeChI/kETd8KpIIhOChsreD0vqIte32Ymw1Z/Xyn5VO25jtXrXzUdduYBazAuLlAGGaW5mwMzvVbLLkPI6OXA==",
- "notes": "设置和各页排版统一，去掉多余的说明字；模拟考试的抽题表格能看全了"
+ "sha256": "c874bfd41cc291f78011f64e2a30e2c1c62ff94cfdab53e5919fb300e1d8b2e6",
+ "sig": "Los4ogJhph8D3lNuQOPI8gY/ehEuliNFVXAh85M3i6YosOT7kTYwy3zRG/FI4kN542uAaCK2gA9mxOr6N2j8mA==",
+ "notes": "PDF 可以左右对照：左边看教材，右边写笔记；划一段点「放进笔记」，会带上页码，点页码就翻回去"
 }
