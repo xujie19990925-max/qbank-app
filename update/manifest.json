@@ -1,12 +1,12 @@
 {
- "version": "1.10.0",
- "build": 24,
+ "version": "1.10.1",
+ "build": 25,
  "minShell": 1,
  "shell": {
   "android": 4,
   "windows": 1
  },
- "sha256": "64f1d7928bb2040abb5ce4e0a9fa15e3aa56a03690317dd8cd68e598dfc4bec7",
- "sig": "cqwt5oTNlMKnwcIUNIGNsp7OAzvPCDfDHujBX7S7f4gSgqQb9NL95WwPPEKfGyBCqrhIBpYp+OkcnuVJcqGNBg==",
- "notes": "Learn 里多了“听歌”：6 首经典老歌、3 首现代歌，一句一句听，点词看意思，还能听写歌词，也能导入自己的歌。点词的词典补全了变化形式。"
+ "sha256": "b41a4d8c49299dba516e99d980ce725a921be643b92b4ee466c9fdece3995c27",
+ "sig": "sVdjp2T5DFXo32j+0W6m+lNg6U5vYTu5Govj3dPmgPumEzabez5H7epbB7zSwrGc7ZWQg8mLmat8wOpkeuJYbA==",
+ "notes": "修好白噪音一阵一阵的问题：篝火、键盘一响，别的声音不再跟着变小。网页版的白噪音也补回了全部 57 种声音。"
 }
