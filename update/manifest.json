@@ -1,12 +1,12 @@
 {
- "version": "1.8.3",
- "build": 22,
+ "version": "1.9.0",
+ "build": 23,
  "minShell": 1,
  "shell": {
   "android": 4,
   "windows": 1
  },
- "sha256": "84fceb8304011da0ed31242032e59baab40fe8f5b4e40f9755923026770ed9bd",
- "sig": "R1+DL/v4p0Mb8YkfDAIKFE6Pn5NvOuoCZaCo2K4kszg5VO1ku8Tctv/N1AP9RJjA9khqEP0WjejASXcgvOFVIg==",
- "notes": "资料里的文件和文件夹可以拖着排先后，共享的顺序电脑和手机一致；修好 Practice 恢复备份后多出一个 CPA 分类"
+ "sha256": "915edda48a8c18d80511fa8b12a14d812583bc1aa8c6ea96fe8050350fd3f3ee",
+ "sig": "R3hNysR8oRI4WqkO+dAuDjh5Gq46EcxORr3Wf137UDByxqJlP3G1w/NwHKTdZLNFcNZV6Gqg0KjN9WGQjXkbhw==",
+ "notes": "Practice 按记忆安排每天的复习：快忘的先出来，记牢的隔久一点再出"
 }
