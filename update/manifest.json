@@ -1,12 +1,12 @@
 {
- "version": "1.8.2",
- "build": 21,
+ "version": "1.8.3",
+ "build": 22,
  "minShell": 1,
  "shell": {
   "android": 4,
   "windows": 1
  },
- "sha256": "c874bfd41cc291f78011f64e2a30e2c1c62ff94cfdab53e5919fb300e1d8b2e6",
- "sig": "Los4ogJhph8D3lNuQOPI8gY/ehEuliNFVXAh85M3i6YosOT7kTYwy3zRG/FI4kN542uAaCK2gA9mxOr6N2j8mA==",
- "notes": "PDF 可以左右对照：左边看教材，右边写笔记；划一段点「放进笔记」，会带上页码，点页码就翻回去"
+ "sha256": "84fceb8304011da0ed31242032e59baab40fe8f5b4e40f9755923026770ed9bd",
+ "sig": "R1+DL/v4p0Mb8YkfDAIKFE6Pn5NvOuoCZaCo2K4kszg5VO1ku8Tctv/N1AP9RJjA9khqEP0WjejASXcgvOFVIg==",
+ "notes": "资料里的文件和文件夹可以拖着排先后，共享的顺序电脑和手机一致；修好 Practice 恢复备份后多出一个 CPA 分类"
 }
