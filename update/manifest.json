@@ -1,12 +1,12 @@
 {
- "version": "1.9.0",
- "build": 23,
+ "version": "1.10.0",
+ "build": 24,
  "minShell": 1,
  "shell": {
   "android": 4,
   "windows": 1
  },
- "sha256": "915edda48a8c18d80511fa8b12a14d812583bc1aa8c6ea96fe8050350fd3f3ee",
- "sig": "R3hNysR8oRI4WqkO+dAuDjh5Gq46EcxORr3Wf137UDByxqJlP3G1w/NwHKTdZLNFcNZV6Gqg0KjN9WGQjXkbhw==",
- "notes": "Practice 按记忆安排每天的复习：快忘的先出来，记牢的隔久一点再出"
+ "sha256": "64f1d7928bb2040abb5ce4e0a9fa15e3aa56a03690317dd8cd68e598dfc4bec7",
+ "sig": "cqwt5oTNlMKnwcIUNIGNsp7OAzvPCDfDHujBX7S7f4gSgqQb9NL95WwPPEKfGyBCqrhIBpYp+OkcnuVJcqGNBg==",
+ "notes": "Learn 里多了“听歌”：6 首经典老歌、3 首现代歌，一句一句听，点词看意思，还能听写歌词，也能导入自己的歌。点词的词典补全了变化形式。"
 }
