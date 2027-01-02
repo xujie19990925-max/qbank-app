@@ -26,4 +26,6 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-dict-*.gz：看自己的视频时点词用的词典，5.2 万个词。来自 ECDICT（MIT 许可，https://github.com/skywind3000/ECDICT），音标来自 CMUdict，常用 400 词的意思是自己写的。
+dict-*.gz：看自己的视频、听自己的歌时点词用的词典，新的一份 8.4 万个词（带 went、years 这类变化形式）。来自 ECDICT（MIT 许可，https://github.com/skywind3000/ECDICT），音标来自 CMUdict，常用 400 词的意思是自己写的。
+
+song-*.mp3：“听歌”里的歌，每首的来源和许可写在 歌曲来源.md。
